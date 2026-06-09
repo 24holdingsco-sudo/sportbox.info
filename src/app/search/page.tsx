@@ -53,28 +53,36 @@ export default async function SearchPage({
             ? new Date(itemAny.isoDate || itemAny.date).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" })
             : new Date(itemAny.date).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" })
 
-          const href = isAggregated ? itemAny.link || "#" : `/articles/${itemAny.slug}`
+          const href = isAggregated ? undefined : `/articles/${itemAny.slug}`
           const category = itemAny.category || "sports"
-          const excerpt = itemAny.excerpt || itemAny.contentSnippet || ""
+          const excerpt = itemAny.excerpt || itemAny.summary || ""
 
           return (
-            <a
+            <div
               key={i}
-              href={href}
-              target={isAggregated ? "_blank" : undefined}
-              rel={isAggregated ? "noopener noreferrer" : undefined}
               className="block bg-slate-800/50 rounded-xl p-5 border border-slate-700/50 hover:border-emerald-500/30 transition group"
             >
-              <div className="flex items-center gap-2 mb-1">
-                <span className="text-xs font-semibold uppercase tracking-wider text-emerald-400">{category}</span>
-                <span className="text-[10px] text-slate-500">{date}</span>
-                {isAggregated && (
-                  <span className="text-[10px] bg-slate-700 text-slate-400 px-2 py-0.5 rounded-full">{itemAny.source}</span>
-                )}
-              </div>
-              <h2 className="text-lg font-bold text-white group-hover:text-emerald-400 transition-colors">{item.title}</h2>
-              <p className="mt-1 text-sm text-slate-400 line-clamp-2">{excerpt}</p>
-            </a>
+              {isAggregated ? (
+                <>
+                  <div className="flex items-center gap-2 mb-1">
+                    <span className="text-xs font-semibold uppercase tracking-wider text-emerald-400">{category}</span>
+                    <span className="text-[10px] text-slate-500">{date}</span>
+                    <span className="text-[10px] bg-slate-700 text-slate-400 px-2 py-0.5 rounded-full">{itemAny.source}</span>
+                  </div>
+                  <h2 className="text-lg font-bold text-white">{item.title}</h2>
+                  <p className="mt-1 text-sm text-slate-400 line-clamp-2">{excerpt}</p>
+                </>
+              ) : (
+                <a href={href} className="block">
+                  <div className="flex items-center gap-2 mb-1">
+                    <span className="text-xs font-semibold uppercase tracking-wider text-emerald-400">{category}</span>
+                    <span className="text-[10px] text-slate-500">{date}</span>
+                  </div>
+                  <h2 className="text-lg font-bold text-white group-hover:text-emerald-400 transition-colors">{item.title}</h2>
+                  <p className="mt-1 text-sm text-slate-400 line-clamp-2">{excerpt}</p>
+                </a>
+              )}
+            </div>
           )
         })}
       </div>

@@ -51,10 +51,14 @@ async function main() {
         const pubDate = extract("pubDate")
 
         if (title && link) {
+          const cleanTitle = title.replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#039;/g, "'")
+          const rawDesc = desc ? desc.replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim() : ""
+          const summary = rawDesc.slice(0, 200)
+
           allItems.push({
-            title: title.replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#039;/g, "'"),
+            title: cleanTitle,
             link: link.startsWith("http") ? link : `https://${link}`,
-            contentSnippet: desc ? desc.replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim().slice(0, 350) : "",
+            summary: summary || `Latest sports news update from ${feed.source}. Click to read the full story.`,
             isoDate: pubDate ? new Date(pubDate).toISOString() : new Date().toISOString(),
             source: feed.source,
             category: feed.category,

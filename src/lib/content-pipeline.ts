@@ -81,7 +81,7 @@ export function searchContent(query: string): ContentItem[] {
   const q = query.toLowerCase()
   return getAllContent().filter((item) => {
     const title = item.title?.toLowerCase() || ""
-    const excerpt = "excerpt" in item ? (item.excerpt?.toLowerCase() || "") : ("contentSnippet" in item ? (item.contentSnippet?.toLowerCase() || "") : "")
+    const excerpt = "excerpt" in item ? (item.excerpt?.toLowerCase() || "") : ("summary" in item ? (item.summary?.toLowerCase() || "") : "")
     return title.includes(q) || excerpt.includes(q)
   })
 }
